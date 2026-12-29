@@ -625,14 +625,14 @@ export function AdminDashboard({
         onSuccess={() => onRefreshData && onRefreshData()}
       />
 
-      <OfferGenerateModal
+      <OfferGenerateModal key={offeringApp?.id}
         isOpen={!!offeringApp}
         application={offeringApp}
         onClose={() => setOfferingApp(null)}
         onSuccess={() => onRefreshData && onRefreshData()}
       />
 
-      <JobModal
+      <JobModal key={String(isJobModalOpen)}
         isOpen={isJobModalOpen}
         companies={companies}
         onClose={() => setIsJobModalOpen(false)}

@@ -1,8 +1,9 @@
-const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || "http://localhost:8083").replace(/\/$/, "");
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || "").replace(/\/$/, "");
 
 async function request(endpoint, options = {}) {
   const url = `${API_BASE_URL}${endpoint}`;
   const defaultHeaders = {
+    "X-Campus-Token": sessionStorage.getItem("campus_token") || "",
     "Content-Type": "application/json",
   };
 
@@ -31,6 +32,7 @@ async function request(endpoint, options = {}) {
     }
 
     if (!response.ok) {
+      if (response.status === 401 && sessionStorage.getItem("campus_token")) { sessionStorage.removeItem("smartcampus_user"); sessionStorage.removeItem("campus_token"); window.location.reload(); }
       const errorMessage =
         (data && data.message) ||
         (data && data.error) ||

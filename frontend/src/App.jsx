@@ -58,11 +58,11 @@ function AppMain() {
             <div className="landing-hero-card">
               <div className="hero-badge">
                 <span>✦</span>
-                <span>Next-Generation Automated Campus Recruitment</span>
+                <span>Campus recruitment portal</span>
               </div>
               <h1 className="hero-headline">
-                Empowering Students. <br />
-                Connecting <span className="headline-gradient">Premier Employers.</span>
+                Smart Campus <br />
+                <span className="headline-gradient">Placements</span>
               </h1>
               <p className="hero-description">
                 Smart Campus Placement standardizes the entire campus hiring lifecycle — from
@@ -75,7 +75,7 @@ function AppMain() {
                   className="btn btn-primary btn-lg"
                   onClick={() => setIsAuthModalOpen(true)}
                 >
-                  🚀 Access Portal Now
+                  Sign in or register
                 </button>
               </div>
 
@@ -97,7 +97,7 @@ function AppMain() {
                 <div className="feature-item">
                   <span className="feature-icon">📈</span>
                   <div>
-                    <strong>Executive Intelligence</strong>
+                    <strong>Placement analytics</strong>
                     <p>Live department placement rates and salary analytics</p>
                   </div>
                 </div>
@@ -161,7 +161,7 @@ function AppMain() {
         onClose={() => setIsAuthModalOpen(false)}
       />
 
-      <StudentProfileModal
+      <StudentProfileModal key={String(user?.id) + String(isProfileModalOpen)}
         isOpen={isProfileModalOpen}
         onClose={() => setIsProfileModalOpen(false)}
       />

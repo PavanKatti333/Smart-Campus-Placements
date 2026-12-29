@@ -46,7 +46,7 @@ export function AnalyticsDashboard() {
 
   const formatLpa = (val) => {
     if (val === undefined || val === null || val === 0) return "₹0.00 LPA";
-    return `₹${val.toFixed(2)} LPA`;
+    return `₹${(val / 100000).toFixed(2)} LPA`;
   };
 
   const departmentEntries = Object.entries(metrics.departmentStats || {});

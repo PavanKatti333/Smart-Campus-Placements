@@ -1,3 +1,4 @@
+import {records} from "./records";
 import { useState, useEffect, useCallback } from "react";
 import api from "../services/api";
 
@@ -11,38 +12,40 @@ export function usePlacementData(isAuthenticated, role, user, toastError) {
   const [students, setStudents] = useState([]);
 
   const loadPlatformData = useCallback(async () => {
-    if (!isAuthenticated) return;
+    if (!isAuthenticated) { setStudents([]); setJobs([]); setCompanies([]); setApplications([]); setInterviews([]); setOffers([]); return; }
 
     setLoadingData(true);
     try {
       if (role === "STUDENT" && user?.id) {
         const [jobsData, appsData, interviewsData, offersData] = await Promise.all([
-          api.getJobs().catch(() => []),
-          api.getApplicationsByStudentId(user.id).catch(() => []),
-          api.getInterviewsByStudentId(user.id).catch(() => []),
-          api.getOffersByStudentId(user.id).catch(() => []),
+          api.getJobs(),
+          api.getApplicationsByStudentId(user.id),
+          api.getInterviewsByStudentId(user.id),
+          api.getOffersByStudentId(user.id),
         ]);
 
-        setJobs(Array.isArray(jobsData) ? jobsData : []);
-        setApplications(Array.isArray(appsData) ? appsData : []);
-        setInterviews(Array.isArray(interviewsData) ? interviewsData : []);
-        setOffers(Array.isArray(offersData) ? offersData : []);
+        const [drives, candidates, rounds, letters] = records(jobsData, appsData, interviewsData, offersData, [user], []);
+        setJobs(drives);
+        setApplications(candidates);
+        setInterviews(rounds);
+        setOffers(letters);
       } else if (role === "ADMIN" || role === "RECRUITER") {
         const [jobsData, compData, appsData, interviewsData, offersData, studentsData] =
           await Promise.all([
-            api.getJobs().catch(() => []),
-            api.getCompanies().catch(() => []),
-            api.getApplications().catch(() => []),
-            api.getInterviews().catch(() => []),
-            api.getOffers().catch(() => []),
-            api.getStudents().catch(() => []),
+            api.getJobs(),
+            api.getCompanies(),
+            api.getApplications(),
+            api.getInterviews(),
+            api.getOffers(),
+            api.getStudents(),
           ]);
 
-        setJobs(Array.isArray(jobsData) ? jobsData : []);
-        setCompanies(Array.isArray(compData) ? compData : []);
-        setApplications(Array.isArray(appsData) ? appsData : []);
-        setInterviews(Array.isArray(interviewsData) ? interviewsData : []);
-        setOffers(Array.isArray(offersData) ? offersData : []);
+        const [drives, candidates, rounds, letters] = records(jobsData, appsData, interviewsData, offersData, studentsData, compData);
+        setJobs(drives);
+        setApplications(candidates);
+        setInterviews(rounds);
+        setOffers(letters);
+        setCompanies(compData);
         setStudents(Array.isArray(studentsData) ? studentsData : []);
       }
     } catch (err) {

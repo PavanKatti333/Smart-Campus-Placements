@@ -356,7 +356,7 @@ export function RecruiterDashboard({
         onSuccess={() => onRefreshData && onRefreshData()}
       />
 
-      <OfferGenerateModal
+      <OfferGenerateModal key={offeringApp?.id}
         isOpen={!!offeringApp}
         application={offeringApp}
         onClose={() => setOfferingApp(null)}

@@ -24,7 +24,7 @@ export function JobCard({ job, student, hasApplied, onApply, applying }) {
         isMounted = false;
       };
     }
-  }, [student?.id, job?.id]);
+  }, [student?.id, student?.cgpa, student?.branch, student?.backlogs, job?.id]);
 
   const formatSalary = (amt) => {
     if (!amt) return "₹0";
@@ -36,7 +36,7 @@ export function JobCard({ job, student, hasApplied, onApply, applying }) {
 
   const isDeadlinePassed = () => {
     if (!job.applicationDeadline) return false;
-    const deadline = new Date(job.applicationDeadline);
+    const deadline = new Date(job.applicationDeadline + "T23:59:59");
     return deadline < new Date();
   };
 
@@ -147,13 +147,13 @@ export function JobCard({ job, student, hasApplied, onApply, applying }) {
             <button
               className={`btn btn-primary ${eligibility && !eligibility.eligible ? "btn-warning-action" : ""}`}
               onClick={() => onApply(job.id)}
-              disabled={applying || deadlinePassed}
+              disabled={applying || deadlinePassed || !eligibility?.eligible}
             >
               {applying
                 ? "Submitting Application..."
                 : deadlinePassed
                 ? "Deadline Passed"
-                : "Apply Now →"}
+                : eligibility && !eligibility.eligible ? "Not eligible" : "Apply now"}
             </button>
           )}
         </div>

@@ -30,23 +30,6 @@ export function Navbar({ onOpenAuth, onOpenProfile, currentView, onViewChange })
           </div>
         </div>
 
-        {/* View Switcher for Admin/Recruiter to inspect Student View */}
-        {isAuthenticated && (user.role === "ADMIN" || user.role === "RECRUITER") && (
-          <div className="navbar-view-switcher">
-            <button
-              className={`view-switch-btn ${currentView === "ADMIN" || currentView === "RECRUITER" ? "active" : ""}`}
-              onClick={() => onViewChange(user.role)}
-            >
-              {user.role === "ADMIN" ? "Admin Console" : "Recruiter Console"}
-            </button>
-            <button
-              className={`view-switch-btn ${currentView === "STUDENT_PREVIEW" ? "active" : ""}`}
-              onClick={() => onViewChange("STUDENT_PREVIEW")}
-            >
-              Student Portal Preview
-            </button>
-          </div>
-        )}
 
         <div className="navbar-actions">
           {isAuthenticated ? (

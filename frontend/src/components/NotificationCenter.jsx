@@ -14,7 +14,7 @@ export function NotificationCenter() {
     try {
       setLoading(true);
       const data = await api.getNotifications(user.id);
-      setNotifications(Array.isArray(data) ? data : []);
+      setNotifications(Array.isArray(data) ? data.map(n => ({...n, isRead:n.read ?? n.isRead})) : []);
     } catch (err) {
       console.warn("Error fetching notifications:", err);
     } finally {

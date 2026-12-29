@@ -1,14 +1,13 @@
-# Environment variables
-.env
-.env.local
-.env.*.local
+.env*
 !.env.example
-
-# IDE / Editor files
+*.log
+*.mv.db
+*.trace.db
+data/
+runtime/
+target/
+node_modules/
+dist/
 .idea/
 .vscode/
-*.iml
-
-# Operating System files
-.DS_Store
-Thumbs.db
+*.zip

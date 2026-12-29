@@ -6,7 +6,7 @@ const AuthContext = createContext(null);
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(() => {
     try {
-      const savedUser = localStorage.getItem("smartcampus_user");
+      const savedUser = sessionStorage.getItem("smartcampus_user");
       return savedUser ? JSON.parse(savedUser) : null;
     } catch {
       return null;
@@ -15,12 +15,12 @@ export function AuthProvider({ children }) {
 
   const [loading, setLoading] = useState(false);
 
-  // Sync user state to localStorage
+  // Sync user state to sessionStorage
   useEffect(() => {
     if (user) {
-      localStorage.setItem("smartcampus_user", JSON.stringify(user));
+      sessionStorage.setItem("smartcampus_user", JSON.stringify(user));
     } else {
-      localStorage.removeItem("smartcampus_user");
+      sessionStorage.removeItem("smartcampus_user");
     }
   }, [user]);
 
@@ -28,6 +28,7 @@ export function AuthProvider({ children }) {
     setLoading(true);
     try {
       const response = await api.login({ email, password });
+      sessionStorage.setItem("campus_token", response.token);
       
       let fullUser = {
         id: response.id,
@@ -66,8 +67,10 @@ export function AuthProvider({ children }) {
   }, [login]);
 
   const logout = useCallback(() => {
+    fetch("/auth/logout", {method:"POST",headers:{"X-Campus-Token":sessionStorage.getItem("campus_token") || ""}}).catch(console.warn);
+    sessionStorage.removeItem("campus_token");
     setUser(null);
-    localStorage.removeItem("smartcampus_user");
+    sessionStorage.removeItem("smartcampus_user");
   }, []);
 
   const refreshProfile = useCallback(async () => {
