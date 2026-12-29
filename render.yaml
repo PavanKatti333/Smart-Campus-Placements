@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: smart-campus-placements
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /healthz
+    envVars:
+      - key: MYSQLHOST
+        sync: false
+      - key: MYSQLPORT
+        value: "4000"
+      - key: MYSQLDATABASE
+        value: test
+      - key: MYSQLUSER
+        sync: false
+      - key: MYSQLPASSWORD
+        sync: false
+      - key: ADMIN_PASSWORD
+        generateValue: true
+      - key: STUDENT_PASSWORD
+        generateValue: true
+      - key: RECRUITER_PASSWORD
+        generateValue: true
+      - key: REVIEW_PASSWORD
+        generateValue: true
