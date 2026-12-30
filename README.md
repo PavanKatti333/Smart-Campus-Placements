@@ -11,11 +11,11 @@ Final-year placement management project with student, recruiter and placement of
 
 ## Run the hosted edition
 
-Configure a dedicated MySQL-compatible database with verified TLS. Set MYSQLHOST, MYSQLPORT, MYSQLDATABASE, MYSQLUSER and MYSQLPASSWORD in the host's environment. Use separate random 16–64 character printable ASCII values without spaces for REVIEW_PASSWORD, STUDENT_PASSWORD, RECRUITER_PASSWORD and ADMIN_PASSWORD. Keep these out of Git.
+Configure a dedicated MySQL-compatible database with verified TLS. Set MYSQLHOST, MYSQLPORT, MYSQLDATABASE, MYSQLUSER and MYSQLPASSWORD in the host's environment. Use separate random 16–64 character printable ASCII values without spaces for STUDENT_PASSWORD, RECRUITER_PASSWORD and ADMIN_PASSWORD. Keep these out of Git.
 
 With JDK 21 and Maven installed, run `mvn spring-boot:run`. Configure HTTPS in front of the app for secure session cookies. PORT defaults to 8080. The health endpoint is `/healthz`.
 
-Open the site with the browser user `review` and REVIEW_PASSWORD. The portal accounts are `student@campus.test`, `recruiter@campus.test` and `admin@campus.test`. Each uses its corresponding role password. Startup checks these three demo accounts and synchronizes their passwords. Use fictional data for demonstrations.
+The homepage opens publicly. Select Sign In / Register to access the portal. New registrations receive the student role. The portal accounts are `student@campus.test`, `recruiter@campus.test` and `admin@campus.test`. Each uses its corresponding role password. Startup checks these three demo accounts and synchronizes their passwords. Use fictional data for demonstrations.
 
 ## Updating the UI
 
